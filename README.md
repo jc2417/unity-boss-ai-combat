@@ -52,6 +52,14 @@ stateDiagram-v2
 
 During the normal chase phase, the boss chooses between `Attack1` and `Attack3`. In the enraged phase, it chooses between `Attack1` and `Attack2`. Damage that leaves the boss at 50% health or below switches it to `Enraged` immediately, unless it has already entered the `Dead` state.
 
+## Animator Controller
+
+The Unity Animator Controller organises the character and boss animation states and their transitions. The screenshot below shows the configured animation graph, including movement, attack, hit and death-related states.
+
+![Unity Animator Controller graph](docs/screenshots/animator-controller.png)
+
+The Animator Controller is separate from the C# boss AI state machine: the script controls gameplay behaviour, while the Animator Controller manages animation playback. The screenshot is provided as a visual reference; the original Animator Controller asset is not included in this scripts-only repository.
+
 ## Project structure
 
 ```text
@@ -62,6 +70,9 @@ Assets/
         ├── PlayerAttack.cs
         ├── PlayerFollowCamera.cs
         └── PlayerMovement.cs
+docs/
+└── screenshots/
+    └── animator-controller.png
 ```
 
 ## Script responsibilities
